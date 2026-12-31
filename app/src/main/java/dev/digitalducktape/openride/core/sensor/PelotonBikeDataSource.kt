@@ -147,6 +147,13 @@ class PelotonBikeDataSource(
             } catch (e: RemoteException) {
                 failure.record("registerCallback failed: $e", e)
                 _connectionState.value = ConnectionState.Unavailable
+            } catch (e: RuntimeException) {
+                // Affernet 3.6.2 (pushed by Peloton 2026-12-17) answers with a SecurityException,
+                // "Untrusted Affernet caller". Uncaught here it kills the process, and as the home app
+                // OpenRide is restarted straight into the same crash. No sensors is not no app.
+                failure.record("registerCallback refused: $e", e)
+                service = null
+                _connectionState.value = ConnectionState.Unavailable
             }
         }
 
