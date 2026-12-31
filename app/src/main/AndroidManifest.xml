@@ -47,6 +47,9 @@
          while a camera game is on screen. The runtime request (with an explainer) belongs to the
          games hub. Not required: the app installs and runs without a camera. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- ScreenGuard wake-dim (core/screen): parks the backlight at minimum while asleep and
+         ramps it on wake. A special app-op, granted over adb: `appops set <pkg> WRITE_SETTINGS allow`. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <!-- Profile avatar photos are taken by handing ACTION_IMAGE_CAPTURE to whatever camera app
@@ -175,6 +178,21 @@
           so the HOME/DEFAULT categories can be toggled independently of the app's normal
           launcher icon (which stays enabled unconditionally).
         -->
+        <!-- ScreenGuard (core/screen): device admin with the force-lock policy only, so the
+             screen can be turned back off after a phantom wake-up outside a ride. Inert until
+             activated over adb (`dpm set-active-admin`). -->
+        <receiver
+            android:name=".core.screen.ScreenGuardAdminReceiver"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/screen_guard_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
         <activity-alias
             android:name=".HomeLauncherAlias"
             android:targetActivity=".MainActivity"

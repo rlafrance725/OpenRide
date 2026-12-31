@@ -32,6 +32,9 @@ class OpenRideApplication : Application() {
         // app update or reinstall never silently loses profiles and ride history. Once per
         // process: the process can also be (re)started straight into the games host.
         appContainer.autoBackupManager.start()
+        // Phantom-wake defence on the Bike+ (core/screen): watches SCREEN_ON for the life of
+        // the process, which as the home app is the life of the tablet.
+        appContainer.screenGuard.start()
 
         // PRD #22/T22: best-effort check for a newer GitHub release on launch. Silent on any
         // failure; if one is found the Home screen shows a dismissible banner. Never installs.

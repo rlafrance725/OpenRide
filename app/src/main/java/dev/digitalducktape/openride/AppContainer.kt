@@ -57,7 +57,11 @@ import dev.digitalducktape.openride.core.telemetry.ClassRideTelemetry
 import dev.digitalducktape.openride.core.telemetry.NoOpTelemetry
 import dev.digitalducktape.openride.ui.navigation.ScreenViewGate
 import dev.digitalducktape.openride.core.telemetry.SdkAptabaseClient
+import dev.digitalducktape.openride.core.screen.ScreenGuard
+import dev.digitalducktape.openride.core.screen.SharedPrefsScreenGuardStore
 import dev.digitalducktape.openride.core.telemetry.SharedPrefsTelemetryConsentStore
+import dev.digitalducktape.openride.core.touch.SharedPrefsTouchFilterStore
+import dev.digitalducktape.openride.core.touch.TouchFilter
 import dev.digitalducktape.openride.core.telemetry.MusicPlayerOpen
 import dev.digitalducktape.openride.core.telemetry.MusicSurface
 import dev.digitalducktape.openride.core.telemetry.Telemetry
@@ -207,6 +211,16 @@ class AppContainer(private val applicationContext: Context) {
     /** The tracker rides use: none when this build can't send, so no per-ride work is done for nothing. */
     val rideSessionTracker: RideTelemetryTracker? by lazy {
         if (telemetry === NoOpTelemetry) null else rideTelemetryTracker
+    }
+
+    /** Touch logging and dead zones for the Bike+ phantom-touch investigation (MainActivity). */
+    val touchFilter: TouchFilter by lazy {
+        TouchFilter(SharedPrefsTouchFilterStore(applicationContext), onZoneDrop = { screenGuard.onGhostTouch() })
+    }
+
+    /** Re-sleeps the screen after a phantom wake-up outside a ride; started by the Application. */
+    val screenGuard: ScreenGuard by lazy {
+        ScreenGuard(applicationContext, rideSessionManager.state, SharedPrefsScreenGuardStore(applicationContext))
     }
 
     /** Which navigation changes are new `screen_view`s, across both nav hosts (#85). */

@@ -17,5 +17,10 @@
         <receiver
             android:name="dev.digitalducktape.openride.debug.SensorFaultReceiver"
             android:exported="true" />
+        <!-- Touch filter / screen guard tuning over adb (phantom-touch investigation on the
+             Bike+). Exported for adb; debug builds only. See TouchDebugReceiver. -->
+        <receiver
+            android:name="dev.digitalducktape.openride.debug.TouchDebugReceiver"
+            android:exported="true" />
     </application>
 </manifest>
