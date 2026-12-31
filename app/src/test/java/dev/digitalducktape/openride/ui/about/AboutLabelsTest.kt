@@ -21,7 +21,7 @@ class AboutLabelsTest {
     @Test
     fun `urls show without their scheme`() {
         assertEquals("buymeacoffee.com/digitalducktape", AboutLabels.display(AboutLabels.SUPPORT_URL))
-        assertEquals("github.com/digitalducktape/openride", AboutLabels.display(AboutLabels.REPO_URL))
+        assertEquals("github.com/rlafrance725/OpenRide", AboutLabels.display(AboutLabels.REPO_URL))
     }
 
     /** The release recipe (docs/INSTALL.md) writes these per release; this catches a forgotten one. */

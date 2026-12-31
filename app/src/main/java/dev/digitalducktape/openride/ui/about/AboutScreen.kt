@@ -36,7 +36,7 @@ import dev.digitalducktape.openride.ui.theme.OpenRideTheme
 /** The words on the About screen and its Profile row, kept apart so tests can pin them. */
 object AboutLabels {
     const val SUPPORT_URL = "https://buymeacoffee.com/digitalducktape"
-    const val REPO_URL = "https://github.com/digitalducktape/openride"
+    const val REPO_URL = "https://github.com/rlafrance725/OpenRide"
 
     /** The version a rider knows: the bike build's `-real` suffix is ours, not theirs. */
     fun version(versionName: String): String = "Version ${versionName.substringBefore('-')}"
